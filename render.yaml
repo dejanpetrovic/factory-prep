@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: factory-prep
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 2 --timeout 900 --bind 0.0.0.0:$PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: WEBHOOK_TOKEN
+        sync: false
+      - key: GRAPH_TENANT_ID
+        sync: false
+      - key: GRAPH_CLIENT_ID
+        sync: false
+      - key: GRAPH_CLIENT_SECRET
+        sync: false
+      - key: GRAPH_USER_UPN
+        sync: false
+      - key: TEST_REDIRECT_EMAIL
+        sync: false
+      - key: MAIL_SENDER
+        value: "invprep@streamlinebath.com"
+      - key: BASE_PATH
+        value: "Pacific - Financial Documents/workflows"
